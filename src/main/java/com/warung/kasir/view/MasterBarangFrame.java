@@ -17,6 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.BorderFactory;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.table.DefaultTableModel;
 
@@ -39,9 +40,11 @@ public class MasterBarangFrame extends JFrame {
 
     public MasterBarangFrame() {
         Ui.prepareFrame(this, "Master Barang dan Kategori");
+        categoryBox.setBorder(BorderFactory.createLineBorder(Ui.BORDER));
         JPanel page = Ui.page();
         Ui.setHeader(page, "Master Barang & Kategori", "Kelola persediaan dan kategori barang.");
         JTabbedPane tabs = new JTabbedPane();
+        tabs.setBorder(BorderFactory.createEmptyBorder(8, 0, 0, 0));
         tabs.addTab("Barang", createItemsTab());
         tabs.addTab("Kategori", createCategoriesTab());
         page.add(tabs, BorderLayout.CENTER);
@@ -55,7 +58,7 @@ public class MasterBarangFrame extends JFrame {
     private JPanel createItemsTab() {
         JPanel tab = new JPanel(new BorderLayout(10, 10));
         tab.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 4, 4, 4));
-        JPanel form = new JPanel(new GridLayout(2, 4, 8, 8));
+        JPanel form = Ui.cardPanel(new GridLayout(2, 4, 10, 10));
         form.add(fieldPanel("Kode barang", codeField));
         form.add(fieldPanel("Nama barang", nameField));
         form.add(fieldPanel("Kategori", categoryBox));
@@ -63,13 +66,14 @@ public class MasterBarangFrame extends JFrame {
         form.add(fieldPanel("Harga beli", buyField));
         form.add(fieldPanel("Harga jual", sellField));
         form.add(fieldPanel("Stok", stockField));
-        JButton save = Ui.button("Simpan");
+        JButton save = Ui.primaryButton("Simpan barang");
         save.addActionListener(event -> saveItem());
         form.add(save);
 
         JPanel top = new JPanel(new BorderLayout(8, 8));
+        top.setOpaque(false);
         top.add(form, BorderLayout.NORTH);
-        JPanel search = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
+        JPanel search = Ui.cardPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         search.add(new JLabel("Cari kode/nama"));
         search.add(searchField);
         JButton find = Ui.button("Cari");
@@ -90,10 +94,10 @@ public class MasterBarangFrame extends JFrame {
         tab.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 4, 4, 4));
         JTable categoryTable = Ui.table(categoryModel);
         JTextField categoryName = Ui.field(25);
-        JPanel add = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel add = Ui.cardPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         add.add(new JLabel("Nama kategori"));
         add.add(categoryName);
-        JButton addButton = Ui.button("Tambah Kategori");
+        JButton addButton = Ui.primaryButton("Tambah kategori");
         addButton.addActionListener(event -> {
             String name = categoryName.getText().trim();
             if (name.isEmpty()) {
@@ -114,7 +118,8 @@ public class MasterBarangFrame extends JFrame {
 
     private JPanel fieldPanel(String label, java.awt.Component field) {
         JPanel panel = new JPanel(new BorderLayout(4, 4));
-        panel.add(new JLabel(label), BorderLayout.NORTH);
+        panel.setOpaque(false);
+        panel.add(Ui.sectionLabel(label), BorderLayout.NORTH);
         panel.add(field, BorderLayout.CENTER);
         return panel;
     }

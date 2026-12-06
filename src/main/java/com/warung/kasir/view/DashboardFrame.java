@@ -6,9 +6,11 @@ import com.warung.kasir.model.User;
 import com.warung.kasir.util.RupiahUtil;
 import com.warung.kasir.util.Session;
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.time.LocalDate;
-import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -17,86 +19,115 @@ import javax.swing.JPanel;
 public class DashboardFrame extends JFrame {
     private final PenjualanDAO salesDAO = new PenjualanDAO();
     private final BarangDAO itemDAO = new BarangDAO();
+    private final JLabel transactionsValue = new JLabel("—");
+    private final JLabel revenueValue = new JLabel("—");
+    private final JLabel productsValue = new JLabel("—");
+    private final JLabel lowStockValue = new JLabel("—");
 
     public DashboardFrame() {
         Ui.prepareFrame(this, "Dashboard Kasir Warung");
         User user = Session.getCurrentUser();
         JPanel page = Ui.page();
-        Ui.setHeader(page, "Dashboard", Ui.STUDENT + "   |   "
-                + user.getNama() + " (" + user.getRole() + ")");
+        JPanel header = new JPanel(new BorderLayout(8, 8));
+        header.setOpaque(false);
+        Ui.setHeader(header, "Ringkasan", Ui.STUDENT + "  ·  " + user.getNama());
+        JLabel role = new JLabel(user.getRole().equals("admin") ? "ADMIN" : "KASIR");
+        role.setForeground(Ui.BLUE);
+        role.setFont(role.getFont().deriveFont(java.awt.Font.BOLD, 12f));
+        header.add(role, BorderLayout.EAST);
+        page.add(header, BorderLayout.NORTH);
 
-        JPanel body = new JPanel(new BorderLayout(12, 16));
+        JPanel body = new JPanel(new BorderLayout(12, 22));
         body.setOpaque(false);
         JPanel metrics = new JPanel(new GridLayout(1, 4, 12, 12));
         metrics.setOpaque(false);
-        JLabel transactions = metric("Transaksi Hari Ini", "...");
-        JLabel revenue = metric("Omzet Hari Ini", "...");
-        JLabel products = metric("Jenis Barang", "...");
-        JLabel lowStock = metric("Stok Menipis (<= 5)", "...");
-        metrics.add(transactions);
-        metrics.add(revenue);
-        metrics.add(products);
-        metrics.add(lowStock);
+        metrics.add(metric("Transaksi Hari Ini", transactionsValue));
+        metrics.add(metric("Omzet Hari Ini", revenueValue));
+        metrics.add(metric("Jenis Barang", productsValue));
+        metrics.add(metric("Stok Menipis (<= 5)", lowStockValue));
         body.add(metrics, BorderLayout.NORTH);
 
-        JPanel menu = new JPanel(new GridLayout(0, 3, 12, 12));
+        JPanel menu = new JPanel(new GridLayout(2, 3, 12, 12));
         menu.setOpaque(false);
-        addMenu(menu, "Transaksi Kasir", () -> new TransaksiKasirFrame().setVisible(true));
-        addMenu(menu, "Riwayat Transaksi", () -> new RiwayatTransaksiFrame().setVisible(true));
+        addMenu(menu, "Transaksi Baru", "Catat penjualan dan cetak struk.",
+                () -> new TransaksiKasirFrame().setVisible(true), true);
+        addMenu(menu, "Riwayat Transaksi", "Cari transaksi sebelumnya.",
+                () -> new RiwayatTransaksiFrame().setVisible(true), false);
         if (Session.isAdmin()) {
-            addMenu(menu, "Master Barang & Kategori", () -> new MasterBarangFrame().setVisible(true));
-            addMenu(menu, "Manajemen User", () -> new ManajemenUserFrame().setVisible(true));
-            addMenu(menu, "Laporan", () -> new LaporanFrame().setVisible(true));
-        } else {
-            addMenu(menu, "Laporan", () -> new LaporanFrame().setVisible(true));
+            addMenu(menu, "Master Barang", "Atur barang, stok, dan kategori.",
+                    () -> new MasterBarangFrame().setVisible(true), false);
+            addMenu(menu, "Manajemen User", "Kelola akun dan status pengguna.",
+                    () -> new ManajemenUserFrame().setVisible(true), false);
         }
-        addMenu(menu, "Keluar", this::logout);
+        addMenu(menu, "Laporan", "Lihat ringkasan penjualan dan stok.",
+                () -> new LaporanFrame().setVisible(true), false);
+        addMenu(menu, "Keluar", "Akhiri sesi kasir.", this::logout, false);
         body.add(menu, BorderLayout.CENTER);
         page.add(body, BorderLayout.CENTER);
 
-        JButton refreshButton = Ui.button("Perbarui Ringkasan");
-        refreshButton.addActionListener(event -> loadSummary(transactions, revenue, products, lowStock));
-        JPanel footer = new JPanel(new BorderLayout());
+        JButton refreshButton = Ui.button("Perbarui ringkasan");
+        refreshButton.addActionListener(event -> loadSummary());
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         footer.setOpaque(false);
-        footer.add(refreshButton, BorderLayout.EAST);
+        footer.add(refreshButton);
         page.add(footer, BorderLayout.SOUTH);
         add(page);
-        setSize(920, 580);
+        setSize(980, 650);
+        setMinimumSize(new Dimension(900, 600));
         setLocationRelativeTo(null);
-        loadSummary(transactions, revenue, products, lowStock);
+        loadSummary();
     }
 
-    private JLabel metric(String title, String value) {
-        JLabel label = new JLabel("<html><div style='padding:14px'><span style='color:#66717f'>"
-                + title + "</span><br><b style='font-size:20px'>" + value + "</b></div></html>");
-        label.setOpaque(true);
-        label.setBackground(java.awt.Color.WHITE);
-        label.setBorder(BorderFactory.createLineBorder(new java.awt.Color(224, 230, 237)));
-        return label;
+    private JPanel metric(String title, JLabel value) {
+        JPanel card = Ui.cardPanel(new BorderLayout(10, 0));
+        JPanel accent = new JPanel();
+        accent.setBackground(Ui.BLUE);
+        accent.setPreferredSize(new Dimension(4, 48));
+        JPanel text = new JPanel();
+        text.setOpaque(false);
+        text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
+        JLabel heading = Ui.sectionLabel(title);
+        value.setFont(value.getFont().deriveFont(java.awt.Font.BOLD, 21f));
+        value.setForeground(Ui.NAVY);
+        text.add(heading);
+        text.add(Box.createVerticalStrut(8));
+        text.add(value);
+        card.add(accent, BorderLayout.WEST);
+        card.add(text, BorderLayout.CENTER);
+        return card;
     }
 
-    private void loadSummary(JLabel transactions, JLabel revenue, JLabel products, JLabel lowStock) {
+    private void loadSummary() {
         try {
             int[] summary = salesDAO.getTodaySummary();
-            transactions.setText(metricText("Transaksi Hari Ini", String.valueOf(summary[0])));
-            revenue.setText(metricText("Omzet Hari Ini", RupiahUtil.format(summary[1])));
-            products.setText(metricText("Jenis Barang", String.valueOf(itemDAO.findAll("").size())));
-            lowStock.setText(metricText("Stok Menipis (<= 5)", String.valueOf(summary[2])));
+            transactionsValue.setText(String.valueOf(summary[0]));
+            revenueValue.setText(RupiahUtil.format(summary[1]));
+            productsValue.setText(String.valueOf(itemDAO.findAll("").size()));
+            lowStockValue.setText(String.valueOf(summary[2]));
         } catch (Exception exception) {
             Ui.error(this, exception);
         }
     }
 
-    private String metricText(String title, String value) {
-        return "<html><div style='padding:14px'><span style='color:#66717f'>" + title
-                + "</span><br><b style='font-size:20px'>" + value + "</b></div></html>";
-    }
-
-    private void addMenu(JPanel panel, String text, Runnable action) {
-        JButton button = Ui.button(text);
-        button.setBackground(java.awt.Color.WHITE);
+    private void addMenu(JPanel panel, String title, String description, Runnable action, boolean primary) {
+        JPanel tile = Ui.cardPanel(new BorderLayout(8, 12));
+        JPanel text = new JPanel(new GridLayout(2, 1, 2, 4));
+        text.setOpaque(false);
+        JLabel heading = new JLabel(title);
+        heading.setFont(heading.getFont().deriveFont(java.awt.Font.BOLD, 14f));
+        heading.setForeground(Ui.NAVY);
+        JLabel detail = new JLabel(description);
+        detail.setForeground(Ui.MUTED);
+        text.add(heading);
+        text.add(detail);
+        JButton button = primary ? Ui.primaryButton("Buka") : Ui.button("Buka");
         button.addActionListener(event -> action.run());
-        panel.add(button);
+        JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        buttonRow.setOpaque(false);
+        buttonRow.add(button);
+        tile.add(text, BorderLayout.CENTER);
+        tile.add(buttonRow, BorderLayout.SOUTH);
+        panel.add(tile);
     }
 
     private void logout() {

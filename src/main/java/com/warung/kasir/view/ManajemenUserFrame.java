@@ -34,13 +34,14 @@ public class ManajemenUserFrame extends JFrame {
         Ui.setHeader(page, "Manajemen User", "Tambah akun, ubah data, dan atur status pengguna.");
         JPanel content = new JPanel(new BorderLayout(10, 10));
         content.setOpaque(false);
-        JPanel form = new JPanel(new GridLayout(2, 4, 8, 8));
+        JPanel form = Ui.cardPanel(new GridLayout(2, 4, 10, 10));
         form.add(fieldPanel("Nama", nameField));
         form.add(fieldPanel("Username", usernameField));
         form.add(fieldPanel("Password (kosong saat edit)", passwordField));
         form.add(fieldPanel("Role", roleBox));
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton save = Ui.button("Simpan");
+        buttons.setOpaque(false);
+        JButton save = Ui.primaryButton("Simpan pengguna");
         save.addActionListener(event -> save());
         JButton active = Ui.button("Aktif/Nonaktif");
         active.addActionListener(event -> toggleActive());
@@ -53,6 +54,7 @@ public class ManajemenUserFrame extends JFrame {
         buttons.add(resetPassword);
         buttons.add(clear);
         JPanel top = new JPanel(new BorderLayout(8, 8));
+        top.setOpaque(false);
         top.add(form, BorderLayout.NORTH);
         top.add(buttons, BorderLayout.SOUTH);
         table.getSelectionModel().addListSelectionListener(this::selectUser);
@@ -67,7 +69,9 @@ public class ManajemenUserFrame extends JFrame {
 
     private JPanel fieldPanel(String label, java.awt.Component field) {
         JPanel panel = new JPanel(new BorderLayout(4, 4));
-        panel.add(new JLabel(label), BorderLayout.NORTH);
+        panel.setOpaque(false);
+        panel.add(Ui.sectionLabel(label), BorderLayout.NORTH);
+        if (field instanceof JTextField textField) Ui.styleInput(textField);
         panel.add(field, BorderLayout.CENTER);
         return panel;
     }

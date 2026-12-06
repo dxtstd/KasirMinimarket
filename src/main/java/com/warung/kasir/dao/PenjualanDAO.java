@@ -11,19 +11,20 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Timestamp;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PenjualanDAO {
     public String nextInvoiceNumber() throws SQLException {
         String sql = "SELECT COALESCE(MAX(CAST(SUBSTRING(no_faktur, 8) AS UNSIGNED)), 0) + 1 "
-                + "AS nomor FROM penjualan WHERE no_faktur LIKE 'INV098-%'";
+                + "AS nomor FROM penjualan WHERE no_faktur LIKE ?";
         try (Connection connection = DatabaseConnection.getConnection();
-                Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery(sql)) {
-            result.next();
-            return String.format("INV098-%04d", result.getInt("nomor"));
+                PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, "INV098-%");
+            try (ResultSet result = statement.executeQuery()) {
+                result.next();
+                return String.format("INV098-%04d", result.getInt("nomor"));
+            }
         }
     }
 
@@ -130,17 +131,24 @@ public class PenjualanDAO {
 
     public int[] getTodaySummary() throws SQLException {
         String salesSql = "SELECT COUNT(*),COALESCE(SUM(total-diskon),0) FROM penjualan "
-                + "WHERE tanggal >= CURDATE() AND tanggal < CURDATE()+INTERVAL 1 DAY";
+                + "WHERE tanggal >= ? AND tanggal < ?";
         try (Connection connection = DatabaseConnection.getConnection();
-                Statement salesStatement = connection.createStatement();
-                ResultSet result = salesStatement.executeQuery(salesSql)) {
-            result.next();
-            int count = result.getInt(1);
-            int revenue = result.getInt(2);
-            try (Statement stockStatement = connection.createStatement();
-                    ResultSet stock = stockStatement.executeQuery("SELECT COUNT(*) FROM barang WHERE stok<=5")) {
-                stock.next();
-                return new int[]{count, revenue, stock.getInt(1)};
+                PreparedStatement salesStatement = connection.prepareStatement(salesSql)) {
+            LocalDate today = LocalDate.now();
+            salesStatement.setTimestamp(1, Timestamp.valueOf(today.atStartOfDay()));
+            salesStatement.setTimestamp(2, Timestamp.valueOf(today.plusDays(1).atStartOfDay()));
+            try (ResultSet result = salesStatement.executeQuery()) {
+                result.next();
+                int count = result.getInt(1);
+                int revenue = result.getInt(2);
+                try (PreparedStatement stockStatement = connection.prepareStatement(
+                        "SELECT COUNT(*) FROM barang WHERE stok<=?")) {
+                    stockStatement.setInt(1, 5);
+                    try (ResultSet stock = stockStatement.executeQuery()) {
+                        stock.next();
+                        return new int[]{count, revenue, stock.getInt(1)};
+                    }
+                }
             }
         }
     }
@@ -174,10 +182,12 @@ public class PenjualanDAO {
         List<Object[]> rows = new ArrayList<>();
         String sql = "SELECT kode_barang,nama_barang,satuan,stok,harga_jual FROM barang ORDER BY stok,nama_barang";
         try (Connection connection = DatabaseConnection.getConnection();
-                Statement statement = connection.createStatement();
-                ResultSet result = statement.executeQuery(sql)) {
-            while (result.next()) rows.add(new Object[]{result.getString(1), result.getString(2),
+                PreparedStatement statement = connection.prepareStatement(sql);
+                ResultSet result = statement.executeQuery()) {
+            while (result.next()) {
+                rows.add(new Object[]{result.getString(1), result.getString(2),
                     result.getString(3), result.getInt(4), result.getInt(5)});
+            }
         }
         return rows;
     }

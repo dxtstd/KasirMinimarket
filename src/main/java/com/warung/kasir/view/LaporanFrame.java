@@ -38,12 +38,12 @@ public class LaporanFrame extends JFrame {
         Ui.setHeader(headerArea, "Laporan", "Ringkasan penjualan, barang terlaris, stok, dan laba kotor.");
         fromField.setText(LocalDate.now().withDayOfMonth(1).format(DateTimeFormatter.ISO_LOCAL_DATE));
         toField.setText(LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE));
-        JPanel filter = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel filter = Ui.cardPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         filter.add(new JLabel("Periode dari"));
         filter.add(fromField);
         filter.add(new JLabel("sampai"));
         filter.add(toField);
-        JButton refresh = Ui.button("Tampilkan");
+        JButton refresh = Ui.primaryButton("Tampilkan laporan");
         refresh.addActionListener(event -> loadAll());
         filter.add(refresh);
         headerArea.add(filter, BorderLayout.SOUTH);
@@ -62,8 +62,10 @@ public class LaporanFrame extends JFrame {
 
     private JPanel reportPanel(JTable table) {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setOpaque(false);
         panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 4, 4, 4));
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        controls.setOpaque(false);
         JButton print = Ui.button("Cetak Tabel");
         print.addActionListener(event -> printTable(table));
         controls.add(print);

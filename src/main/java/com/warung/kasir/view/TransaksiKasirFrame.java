@@ -66,7 +66,7 @@ public class TransaksiKasirFrame extends JFrame {
         JPanel page = Ui.page();
         Ui.setHeader(page, "Transaksi Penjualan", "Masukkan kode barang atau pilih dari daftar stok.");
         invoiceField.setEditable(false);
-        JPanel entry = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
+        JPanel entry = Ui.cardPanel(new FlowLayout(FlowLayout.LEFT, 8, 2));
         entry.add(new JLabel("No. Faktur"));
         entry.add(invoiceField);
         entry.add(new JLabel("Kode Barang"));
@@ -79,13 +79,13 @@ public class TransaksiKasirFrame extends JFrame {
         picker.addActionListener(event -> chooseItem());
         entry.add(picker);
 
-        JPanel totals = new JPanel(new GridLayout(2, 3, 10, 8));
+        JPanel totals = Ui.cardPanel(new GridLayout(2, 3, 12, 10));
         totals.add(labelField("Diskon (nominal atau %)", discountField));
         totals.add(labelField("Bayar", paidField));
         totals.add(labelField("Total", totalLabel));
         totals.add(labelField("Tagihan", grandTotalLabel));
         totals.add(labelField("Kembalian", changeLabel));
-        JButton save = Ui.button("Simpan Transaksi");
+        JButton save = Ui.primaryButton("Simpan transaksi");
         save.addActionListener(event -> saveSale());
         totals.add(save);
         DocumentListener totalsListener = new DocumentListener() {
@@ -100,9 +100,11 @@ public class TransaksiKasirFrame extends JFrame {
         paidField.getDocument().addDocumentListener(totalsListener);
 
         JPanel top = new JPanel(new BorderLayout(8, 8));
+        top.setOpaque(false);
         top.add(entry, BorderLayout.NORTH);
         top.add(totals, BorderLayout.SOUTH);
         JPanel lower = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        lower.setOpaque(false);
         JButton remove = Ui.button("Hapus Item Terpilih");
         remove.addActionListener(event -> removeSelected());
         JButton reset = Ui.button("Kosongkan Transaksi");
@@ -123,7 +125,12 @@ public class TransaksiKasirFrame extends JFrame {
 
     private JPanel labelField(String label, java.awt.Component component) {
         JPanel panel = new JPanel(new BorderLayout(4, 4));
-        panel.add(new JLabel(label), BorderLayout.NORTH);
+        panel.setOpaque(false);
+        panel.add(Ui.sectionLabel(label), BorderLayout.NORTH);
+        if (component instanceof JLabel value) {
+            value.setFont(value.getFont().deriveFont(java.awt.Font.BOLD, 15f));
+            value.setForeground(Ui.NAVY);
+        }
         panel.add(component, BorderLayout.CENTER);
         return panel;
     }

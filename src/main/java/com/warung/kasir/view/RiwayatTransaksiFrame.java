@@ -34,12 +34,12 @@ public class RiwayatTransaksiFrame extends JFrame {
         Ui.setHeader(page, "Riwayat Transaksi", "Cari transaksi berdasarkan tanggal dan cetak ulang struk.");
         fromField.setText(LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE));
         toField.setText(fromField.getText());
-        JPanel filter = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel filter = Ui.cardPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         filter.add(new JLabel("Dari (yyyy-mm-dd)"));
         filter.add(fromField);
         filter.add(new JLabel("Sampai"));
         filter.add(toField);
-        JButton search = Ui.button("Tampilkan");
+        JButton search = Ui.primaryButton("Tampilkan");
         search.addActionListener(event -> loadSales());
         filter.add(search);
         JButton print = Ui.button("Cetak Ulang Struk");
@@ -49,8 +49,8 @@ public class RiwayatTransaksiFrame extends JFrame {
         JPanel content = new JPanel(new BorderLayout(10, 10));
         content.setOpaque(false);
         content.add(Ui.scroll(salesTable), BorderLayout.CENTER);
-        JPanel detail = new JPanel(new BorderLayout(4, 4));
-        detail.add(new JLabel("Detail barang"), BorderLayout.NORTH);
+        JPanel detail = Ui.cardPanel(new BorderLayout(8, 8));
+        detail.add(Ui.sectionLabel("DETAIL BARANG"), BorderLayout.NORTH);
         detail.add(Ui.scroll(detailTable), BorderLayout.CENTER);
         detail.setPreferredSize(new java.awt.Dimension(300, 180));
         content.add(detail, BorderLayout.SOUTH);

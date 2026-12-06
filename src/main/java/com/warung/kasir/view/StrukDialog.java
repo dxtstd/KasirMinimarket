@@ -21,12 +21,14 @@ public class StrukDialog extends JDialog {
         setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         editor.setEditable(false);
         editor.setContentType("text/html");
+        editor.setBackground(Ui.SURFACE);
+        editor.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12));
         editor.setText(receiptHtml(sale));
         editor.setCaretPosition(0);
         editor.setPreferredSize(new Dimension(330, 480));
-        JButton print = Ui.button("Cetak Struk");
+        JButton print = Ui.primaryButton("Cetak struk");
         print.addActionListener(event -> printReceipt());
-        JPanel buttons = new JPanel(new BorderLayout());
+        JPanel buttons = Ui.cardPanel(new BorderLayout());
         buttons.add(print, BorderLayout.EAST);
         add(new JScrollPane(editor), BorderLayout.CENTER);
         add(buttons, BorderLayout.SOUTH);
