@@ -1,4 +1,4 @@
-package com.warung.kasir.view;
+package com.minimarket.kasir.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;

@@ -1,10 +1,10 @@
-package com.warung.kasir.view;
+package com.minimarket.kasir.view;
 
-import com.warung.kasir.dao.BarangDAO;
-import com.warung.kasir.dao.PenjualanDAO;
-import com.warung.kasir.model.User;
-import com.warung.kasir.util.RupiahUtil;
-import com.warung.kasir.util.Session;
+import com.minimarket.kasir.dao.BarangDAO;
+import com.minimarket.kasir.dao.PenjualanDAO;
+import com.minimarket.kasir.model.User;
+import com.minimarket.kasir.util.RupiahUtil;
+import com.minimarket.kasir.util.Session;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;

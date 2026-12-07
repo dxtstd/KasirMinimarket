@@ -1,9 +1,9 @@
-package com.warung.kasir.view;
+package com.minimarket.kasir.view;
 
-import com.warung.kasir.dao.BarangDAO;
-import com.warung.kasir.dao.KategoriDAO;
-import com.warung.kasir.model.Barang;
-import com.warung.kasir.model.Kategori;
+import com.minimarket.kasir.dao.BarangDAO;
+import com.minimarket.kasir.dao.KategoriDAO;
+import com.minimarket.kasir.model.Barang;
+import com.minimarket.kasir.model.Kategori;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;

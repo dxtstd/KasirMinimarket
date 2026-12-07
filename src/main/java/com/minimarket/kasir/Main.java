@@ -1,7 +1,7 @@
-package com.warung.kasir;
+package com.minimarket.kasir;
 
-import com.warung.kasir.view.LoginFrame;
-import com.warung.kasir.view.Ui;
+import com.minimarket.kasir.view.LoginFrame;
+import com.minimarket.kasir.view.Ui;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 

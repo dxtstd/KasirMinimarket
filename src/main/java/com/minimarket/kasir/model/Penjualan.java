@@ -1,4 +1,4 @@
-package com.warung.kasir.model;
+package com.minimarket.kasir.model;
 
 import java.time.LocalDateTime;
 import java.util.List;

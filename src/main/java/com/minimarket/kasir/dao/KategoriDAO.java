@@ -1,7 +1,7 @@
-package com.warung.kasir.dao;
+package com.minimarket.kasir.dao;
 
-import com.warung.kasir.config.DatabaseConnection;
-import com.warung.kasir.model.Kategori;
+import com.minimarket.kasir.config.DatabaseConnection;
+import com.minimarket.kasir.model.Kategori;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

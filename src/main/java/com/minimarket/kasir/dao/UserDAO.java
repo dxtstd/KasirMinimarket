@@ -1,8 +1,8 @@
-package com.warung.kasir.dao;
+package com.minimarket.kasir.dao;
 
-import com.warung.kasir.config.DatabaseConnection;
-import com.warung.kasir.model.User;
-import com.warung.kasir.util.PasswordUtil;
+import com.minimarket.kasir.config.DatabaseConnection;
+import com.minimarket.kasir.model.User;
+import com.minimarket.kasir.util.PasswordUtil;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

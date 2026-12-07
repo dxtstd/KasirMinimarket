@@ -1,7 +1,7 @@
-package com.warung.kasir.view;
+package com.minimarket.kasir.view;
 
-import com.warung.kasir.dao.UserDAO;
-import com.warung.kasir.model.User;
+import com.minimarket.kasir.dao.UserDAO;
+import com.minimarket.kasir.model.User;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;

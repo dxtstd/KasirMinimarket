@@ -1,6 +1,6 @@
-package com.warung.kasir.util;
+package com.minimarket.kasir.util;
 
-import com.warung.kasir.model.User;
+import com.minimarket.kasir.model.User;
 
 public final class Session {
     private static User currentUser;

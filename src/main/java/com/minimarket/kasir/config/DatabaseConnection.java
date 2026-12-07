@@ -1,4 +1,4 @@
-package com.warung.kasir.config;
+package com.minimarket.kasir.config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

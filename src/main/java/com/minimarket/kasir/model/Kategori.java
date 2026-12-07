@@ -1,4 +1,4 @@
-package com.warung.kasir.model;
+package com.minimarket.kasir.model;
 
 public class Kategori {
     private final int id;

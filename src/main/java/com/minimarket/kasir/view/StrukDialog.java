@@ -1,8 +1,8 @@
-package com.warung.kasir.view;
+package com.minimarket.kasir.view;
 
-import com.warung.kasir.model.DetailPenjualan;
-import com.warung.kasir.model.Penjualan;
-import com.warung.kasir.util.RupiahUtil;
+import com.minimarket.kasir.model.DetailPenjualan;
+import com.minimarket.kasir.model.Penjualan;
+import com.minimarket.kasir.util.RupiahUtil;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.print.PrinterException;

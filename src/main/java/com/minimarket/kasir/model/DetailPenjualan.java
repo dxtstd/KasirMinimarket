@@ -1,4 +1,4 @@
-package com.warung.kasir.model;
+package com.minimarket.kasir.model;
 
 public class DetailPenjualan {
     private final String namaBarang;

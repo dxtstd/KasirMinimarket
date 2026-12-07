@@ -1,4 +1,4 @@
-package com.warung.kasir.util;
+package com.minimarket.kasir.util;
 
 import java.text.NumberFormat;
 import java.util.Locale;
