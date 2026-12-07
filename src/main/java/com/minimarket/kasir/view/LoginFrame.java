@@ -54,7 +54,7 @@ public class LoginFrame extends JFrame {
         fields.setOpaque(false);
         fields.add(fieldPanel("Username", usernameField));
         fields.add(fieldPanel("Password", passwordField));
-        JButton loginButton = Ui.primaryButton("Masuk");
+        JButton loginButton = Ui.button("Masuk");
         loginButton.addActionListener(event -> login());
         passwordField.addActionListener(event -> login());
         JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));

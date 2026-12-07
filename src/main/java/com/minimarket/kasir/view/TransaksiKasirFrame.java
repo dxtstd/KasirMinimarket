@@ -85,7 +85,7 @@ public class TransaksiKasirFrame extends JFrame {
         totals.add(labelField("Total", totalLabel));
         totals.add(labelField("Tagihan", grandTotalLabel));
         totals.add(labelField("Kembalian", changeLabel));
-        JButton save = Ui.primaryButton("Simpan transaksi");
+        JButton save = Ui.button("Simpan transaksi");
         save.addActionListener(event -> saveSale());
         totals.add(save);
         DocumentListener totalsListener = new DocumentListener() {

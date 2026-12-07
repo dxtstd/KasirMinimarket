@@ -41,7 +41,7 @@ public class ManajemenUserFrame extends JFrame {
         form.add(fieldPanel("Role", roleBox));
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
         buttons.setOpaque(false);
-        JButton save = Ui.primaryButton("Simpan pengguna");
+        JButton save = Ui.button("Simpan pengguna");
         save.addActionListener(event -> save());
         JButton active = Ui.button("Aktif/Nonaktif");
         active.addActionListener(event -> toggleActive());

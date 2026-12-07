@@ -43,7 +43,7 @@ public class LaporanFrame extends JFrame {
         filter.add(fromField);
         filter.add(new JLabel("sampai"));
         filter.add(toField);
-        JButton refresh = Ui.primaryButton("Tampilkan laporan");
+        JButton refresh = Ui.button("Tampilkan laporan");
         refresh.addActionListener(event -> loadAll());
         filter.add(refresh);
         headerArea.add(filter, BorderLayout.SOUTH);

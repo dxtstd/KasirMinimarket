@@ -39,7 +39,7 @@ public class RiwayatTransaksiFrame extends JFrame {
         filter.add(fromField);
         filter.add(new JLabel("Sampai"));
         filter.add(toField);
-        JButton search = Ui.primaryButton("Tampilkan");
+        JButton search = Ui.button("Tampilkan");
         search.addActionListener(event -> loadSales());
         filter.add(search);
         JButton print = Ui.button("Cetak Ulang Struk");

@@ -39,7 +39,7 @@ public final class Ui {
         UIManager.put("OptionPane.background", SURFACE);
         UIManager.put("OptionPane.messageForeground", TEXT);
         UIManager.put("Label.foreground", TEXT);
-        UIManager.put("Button.foreground", NAVY);
+        UIManager.put("Button.foreground", Color.BLACK);
         UIManager.put("Button.background", SURFACE);
         UIManager.put("Button.disabledText", MUTED);
         UIManager.put("TabbedPane.background", BACKGROUND);
@@ -87,7 +87,7 @@ public final class Ui {
         button.setUI(new BasicButtonUI());
         button.setFocusPainted(false);
         button.setFont(button.getFont().deriveFont(Font.BOLD, 12f));
-        button.setForeground(NAVY);
+        button.setForeground(Color.BLACK);
         button.setBackground(SURFACE);
         button.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(BORDER),
@@ -95,14 +95,6 @@ public final class Ui {
         button.setMargin(new Insets(2, 4, 2, 4));
         button.setOpaque(true);
         button.setContentAreaFilled(true);
-        return button;
-    }
-
-    static JButton primaryButton(String text) {
-        JButton button = button(text);
-        button.setForeground(Color.WHITE);
-        button.setBackground(BLUE);
-        button.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 16));
         return button;
     }
 

@@ -26,7 +26,7 @@ public class StrukDialog extends JDialog {
         editor.setText(receiptHtml(sale));
         editor.setCaretPosition(0);
         editor.setPreferredSize(new Dimension(330, 480));
-        JButton print = Ui.primaryButton("Cetak struk");
+        JButton print = Ui.button("Cetak struk");
         print.addActionListener(event -> printReceipt());
         JPanel buttons = Ui.cardPanel(new BorderLayout());
         buttons.add(print, BorderLayout.EAST);

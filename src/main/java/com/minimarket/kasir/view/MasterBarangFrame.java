@@ -66,7 +66,7 @@ public class MasterBarangFrame extends JFrame {
         form.add(fieldPanel("Harga beli", buyField));
         form.add(fieldPanel("Harga jual", sellField));
         form.add(fieldPanel("Stok", stockField));
-        JButton save = Ui.primaryButton("Simpan barang");
+        JButton save = Ui.button("Simpan barang");
         save.addActionListener(event -> saveItem());
         form.add(save);
 
@@ -97,7 +97,7 @@ public class MasterBarangFrame extends JFrame {
         JPanel add = Ui.cardPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         add.add(new JLabel("Nama kategori"));
         add.add(categoryName);
-        JButton addButton = Ui.primaryButton("Tambah kategori");
+        JButton addButton = Ui.button("Tambah kategori");
         addButton.addActionListener(event -> {
             String name = categoryName.getText().trim();
             if (name.isEmpty()) {

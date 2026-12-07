@@ -50,26 +50,28 @@ public class DashboardFrame extends JFrame {
         JPanel menu = new JPanel(new GridLayout(2, 3, 12, 12));
         menu.setOpaque(false);
         addMenu(menu, "Transaksi Baru", "Catat penjualan dan cetak struk.",
-                () -> new TransaksiKasirFrame().setVisible(true), true);
+                () -> new TransaksiKasirFrame().setVisible(true));
         addMenu(menu, "Riwayat Transaksi", "Cari transaksi sebelumnya.",
-                () -> new RiwayatTransaksiFrame().setVisible(true), false);
+                () -> new RiwayatTransaksiFrame().setVisible(true));
         if (Session.isAdmin()) {
             addMenu(menu, "Master Barang", "Atur barang, stok, dan kategori.",
-                    () -> new MasterBarangFrame().setVisible(true), false);
+                    () -> new MasterBarangFrame().setVisible(true));
             addMenu(menu, "Manajemen User", "Kelola akun dan status pengguna.",
-                    () -> new ManajemenUserFrame().setVisible(true), false);
+                    () -> new ManajemenUserFrame().setVisible(true));
         }
         addMenu(menu, "Laporan", "Lihat ringkasan penjualan dan stok.",
-                () -> new LaporanFrame().setVisible(true), false);
-        addMenu(menu, "Keluar", "Akhiri sesi kasir.", this::logout, false);
+                () -> new LaporanFrame().setVisible(true));
         body.add(menu, BorderLayout.CENTER);
         page.add(body, BorderLayout.CENTER);
 
         JButton refreshButton = Ui.button("Perbarui ringkasan");
         refreshButton.addActionListener(event -> loadSummary());
-        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        JButton logoutButton = Ui.button("Logout");
+        logoutButton.addActionListener(event -> logout());
+        JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         footer.setOpaque(false);
         footer.add(refreshButton);
+        footer.add(logoutButton);
         page.add(footer, BorderLayout.SOUTH);
         add(page);
         setSize(980, 650);
@@ -109,7 +111,7 @@ public class DashboardFrame extends JFrame {
         }
     }
 
-    private void addMenu(JPanel panel, String title, String description, Runnable action, boolean primary) {
+    private void addMenu(JPanel panel, String title, String description, Runnable action) {
         JPanel tile = Ui.cardPanel(new BorderLayout(8, 12));
         JPanel text = new JPanel(new GridLayout(2, 1, 2, 4));
         text.setOpaque(false);
@@ -120,7 +122,7 @@ public class DashboardFrame extends JFrame {
         detail.setForeground(Ui.MUTED);
         text.add(heading);
         text.add(detail);
-        JButton button = primary ? Ui.primaryButton("Buka") : Ui.button("Buka");
+        JButton button = Ui.button("Buka");
         button.addActionListener(event -> action.run());
         JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
         buttonRow.setOpaque(false);
