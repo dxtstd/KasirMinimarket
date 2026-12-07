@@ -1,10 +1,15 @@
 # Kasir Minimarket
 
-Aplikasi POS desktop Java Swing, Java 25, Maven, JDBC, dan MySQL untuk
-25210098 - Sulmawati Katili (NIM genap).
+Aplikasi POS desktop berbasis Java Swing, Java 25, Maven, JDBC, dan MySQL.
 
-Antarmuka menggunakan tata letak sederhana dengan latar netral, panel putih,
-aksen biru, tabel yang mudah dibaca, dan form yang dikelompokkan per bagian.
+## Ringkasan
+
+Kasir Minimarket membantu mengelola barang, kategori, dan pengguna, memproses
+transaksi penjualan, serta melihat riwayat dan laporan. Aplikasi menyediakan
+akses berdasarkan peran admin dan kasir, pengelolaan stok, perhitungan diskon
+dan pembayaran, serta pencetakan struk. Antarmukanya dibuat sederhana dengan
+tata letak rapi, panel netral, tabel yang mudah dibaca, dan form yang
+dikelompokkan per bagian.
 
 ## Menyiapkan database
 
@@ -12,8 +17,8 @@ aksen biru, tabel yang mudah dibaca, dan form yang dikelompokkan per bagian.
    membuat database, tabel, akun contoh, 15 barang, dan 10 transaksi contoh.
 2. Opsional: jalankan `db_user_kasir_098.sql` untuk membuat akun aplikasi
    terbatas `app_kasir`.
-3. Pastikan URL, username, dan password di `DatabaseConnection.java` sesuai
-   dengan server MySQL yang memang disediakan untuk pengujian.
+3. Pastikan MySQL lokal aktif pada `localhost:3306`. URL aplikasi di
+   `DatabaseConnection.java` mengarah ke host dan port tersebut.
 4. Buka folder proyek melalui Apache NetBeans, lalu jalankan `com.minimarket.kasir.Main`.
 
 Dependency JDBC MySQL dikelola Maven. Build dapat diperiksa dengan:
@@ -22,7 +27,7 @@ Dependency JDBC MySQL dikelola Maven. Build dapat diperiksa dengan:
 mvn clean package
 ```
 
-Kredensial akun database dapat diatur melalui environment variable
+Kredensial akun database lokal dapat diatur melalui environment variable
 `KASIR_DB_USER` dan `KASIR_DB_PASSWORD`; default akun aplikasi adalah
 `app_kasir` / `Kasir098!`.
 
@@ -33,11 +38,3 @@ Kredensial akun database dapat diatur melalui environment variable
 | Admin | `admin` | `admin123` |
 | Kasir | `kasir` | `kasir123` |
 
-## Status persiapan UAS
-
-- Laporan pemeriksaan dan status pengujian: `docs/Laporan_Pengujian_UAS_25210098.md`
-- Checklist pengumpulan dan panduan demonstrasi: `docs/Checklist_Pengumpulan.md`
-- Pengujian UI belum tuntas; laporan membedakan hasil build dan pemeriksaan
-  seed SQL dari pengujian aplikasi yang memerlukan database aktif.
-- Screenshot dan PDF struk/laporan hasil cetak belum dilampirkan. Lengkapi
-  bukti tersebut setelah menjalankan aplikasi pada database uji.
