@@ -25,7 +25,7 @@ public class DashboardFrame extends JFrame {
     private final JLabel lowStockValue = new JLabel("—");
 
     public DashboardFrame() {
-        Ui.prepareFrame(this, "Dashboard Kasir Warung");
+        Ui.prepareFrame(this, "Dashboard Kasir Minimarket");
         User user = Session.getCurrentUser();
         JPanel page = Ui.page();
         JPanel header = new JPanel(new BorderLayout(8, 8));

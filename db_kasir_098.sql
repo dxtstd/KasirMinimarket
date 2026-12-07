@@ -59,7 +59,7 @@ INSERT INTO user(nama,username,password_hash,role,aktif)
 SELECT 'Sulmawati Katili','admin',SHA2('admin123',256),'admin',1
 WHERE NOT EXISTS (SELECT 1 FROM user WHERE username='admin');
 INSERT INTO user(nama,username,password_hash,role,aktif)
-SELECT 'Kasir Warung','kasir',SHA2('kasir123',256),'kasir',1
+SELECT 'Kasir Minimarket','kasir',SHA2('kasir123',256),'kasir',1
 WHERE NOT EXISTS (SELECT 1 FROM user WHERE username='kasir');
 
 INSERT INTO kategori(nama_kategori)

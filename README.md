@@ -1,4 +1,4 @@
-# Kasir Warung
+# Kasir Minimarket
 
 Aplikasi POS desktop Java Swing, Java 25, Maven, JDBC, dan MySQL untuk
 25210098 - Sulmawati Katili (NIM genap).
@@ -14,7 +14,7 @@ aksen biru, tabel yang mudah dibaca, dan form yang dikelompokkan per bagian.
    terbatas `app_kasir`.
 3. Pastikan URL, username, dan password di `DatabaseConnection.java` sesuai
    dengan server MySQL yang memang disediakan untuk pengujian.
-4. Buka folder proyek melalui Apache NetBeans, lalu jalankan `com.warung.kasir.Main`.
+4. Buka folder proyek melalui Apache NetBeans, lalu jalankan `com.minimarket.kasir.Main`.
 
 Dependency JDBC MySQL dikelola Maven. Build dapat diperiksa dengan:
 

@@ -38,7 +38,7 @@ public class StrukDialog extends JDialog {
 
     private String receiptHtml(Penjualan sale) {
         StringBuilder html = new StringBuilder("<html><body style='font-family:monospace;width:290px'>")
-                .append("<center><b>WARUNG 25210098 - SULMAWATI KATILI</b><br>")
+                .append("<center><b>MINIMARKET 25210098 - SULMAWATI KATILI</b><br>")
                 .append("================================<br>")
                 .append(escape(sale.getNoFaktur())).append("<br>")
                 .append(sale.getTanggal().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm")))

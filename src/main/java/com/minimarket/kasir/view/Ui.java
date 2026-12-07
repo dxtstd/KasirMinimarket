@@ -17,6 +17,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
+import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.table.DefaultTableModel;
 
 public final class Ui {
@@ -37,6 +38,10 @@ public final class Ui {
         UIManager.put("Panel.background", BACKGROUND);
         UIManager.put("OptionPane.background", SURFACE);
         UIManager.put("OptionPane.messageForeground", TEXT);
+        UIManager.put("Label.foreground", TEXT);
+        UIManager.put("Button.foreground", NAVY);
+        UIManager.put("Button.background", SURFACE);
+        UIManager.put("Button.disabledText", MUTED);
         UIManager.put("TabbedPane.background", BACKGROUND);
         UIManager.put("TabbedPane.selected", SURFACE);
         UIManager.put("TabbedPane.contentAreaColor", SURFACE);
@@ -49,7 +54,10 @@ public final class Ui {
         UIManager.put("TextField.background", SURFACE);
         UIManager.put("TextField.foreground", TEXT);
         UIManager.put("PasswordField.background", SURFACE);
+        UIManager.put("PasswordField.foreground", TEXT);
         UIManager.put("ComboBox.background", SURFACE);
+        UIManager.put("ComboBox.foreground", TEXT);
+        UIManager.put("TextArea.foreground", TEXT);
     }
 
     static void prepareFrame(JFrame frame, String name) {
@@ -76,6 +84,7 @@ public final class Ui {
 
     static JButton button(String text) {
         JButton button = new JButton(text);
+        button.setUI(new BasicButtonUI());
         button.setFocusPainted(false);
         button.setFont(button.getFont().deriveFont(Font.BOLD, 12f));
         button.setForeground(NAVY);
@@ -85,6 +94,7 @@ public final class Ui {
                 BorderFactory.createEmptyBorder(8, 13, 8, 13)));
         button.setMargin(new Insets(2, 4, 2, 4));
         button.setOpaque(true);
+        button.setContentAreaFilled(true);
         return button;
     }
 

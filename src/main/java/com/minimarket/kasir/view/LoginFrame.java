@@ -22,13 +22,13 @@ public class LoginFrame extends JFrame {
     private final UserDAO userDAO = new UserDAO();
 
     public LoginFrame() {
-        Ui.prepareFrame(this, "Kasir Warung");
+        Ui.prepareFrame(this, "Kasir Minimarket");
         JPanel page = Ui.page();
         JPanel card = Ui.cardPanel(new BorderLayout(0, 0));
         JPanel brand = new JPanel(new BorderLayout(4, 8));
         brand.setBackground(Ui.NAVY);
         brand.setBorder(BorderFactory.createEmptyBorder(28, 24, 28, 24));
-        JLabel brandName = new JLabel("<html><b>WARUNG<br>KASIR</b></html>");
+        JLabel brandName = new JLabel("<html><b>MINIMARKET<br>KASIR</b></html>");
         brandName.setFont(brandName.getFont().deriveFont(24f));
         brandName.setForeground(Color.WHITE);
         JLabel identity = new JLabel("<html><span style='color:#d8e2ec'>"
